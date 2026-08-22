@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Internship Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Student Internship Management System</h1>
+
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('internships')">Internships</button>
+        <button onclick="showPage('register')">Register</button>
+        <button onclick="showPage('login')">Student Login</button>
+        <button onclick="showPage('adminLogin')">Admin</button>
+    </nav>
+</header>
+
+
+<!-- HOME PAGE -->
+<section id="home" class="page">
+
+    <div class="hero">
+        <h2>Welcome to Student Internship Management System</h2>
+
+        <p>
+            Find suitable internship opportunities,
+            apply online and track your application status.
+        </p>
+
+        <button onclick="showPage('internships')">
+            View Internships
+        </button>
+    </div>
+
+</section>
+
+
+<!-- REGISTRATION -->
+<section id="register" class="page hidden">
+
+    <h2>Student Registration</h2>
+
+    <form onsubmit="registerStudent(event)">
+
+        <input type="text" id="name"
+               placeholder="Enter Name" required>
+
+        <input type="email" id="email"
+               placeholder="Enter Email" required>
+
+        <input type="text" id="department"
+               placeholder="Enter Department" required>
+
+        <input type="password" id="password"
+               placeholder="Enter Password" required>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p id="registerMessage"></p>
+
+</section>
+
+
+<!-- STUDENT LOGIN -->
+<section id="login" class="page hidden">
+
+    <h2>Student Login</h2>
+
+    <form onsubmit="studentLogin(event)">
+
+        <input type="email"
+               id="loginEmail"
+               placeholder="Enter Email"
+               required>
+
+        <input type="password"
+               id="loginPassword"
+               placeholder="Enter Password"
+               required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p id="loginMessage"></p>
+
+</section>
+
+
+<!-- STUDENT DASHBOARD -->
+<section id="dashboard" class="page hidden">
+
+    <h2>Student Dashboard</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Available Internships</h3>
+            <p>3</p>
+        </div>
+
+        <div class="card">
+            <h3>Applications</h3>
+            <p>1</p>
+        </div>
+
+        <div class="card">
+            <h3>Application Status</h3>
+            <p>Pending</p>
+        </div>
+
+    </div>
+
+    <button onclick="showPage('internships')">
+        View Internships
+    </button>
+
+    <button onclick="showPage('status')">
+        Application Status
+    </button>
+
+</section>
+
+
+<!-- INTERNSHIPS -->
+<section id="internships" class="page hidden">
+
+    <h2>Available Internships</h2>
+
+    <div class="cards">
+
+        <div class="internship">
+
+            <h3>Web Developer Intern</h3>
+
+            <p>Company: ABC Technologies</p>
+            <p>Duration: 3 Months</p>
+            <p>Skills: HTML, CSS, JavaScript</p>
+
+            <button onclick="showPage('details')">
+                View Details
+            </button>
+
+        </div>
+
+
+        <div class="internship">
+
+            <h3>Java Developer Intern</h3>
+
+            <p>Company: Tech Solutions</p>
+            <p>Duration: 2 Months</p>
+            <p>Skills: Java, SQL</p>
+
+            <button onclick="showPage('details')">
+                View Details
+            </button>
+
+        </div>
+
+
+        <div class="internship">
+
+            <h3>Frontend Developer Intern</h3>
+
+            <p>Company: Digital Solutions</p>
+            <p>Duration: 3 Months</p>
+            <p>Skills: HTML, CSS, JavaScript</p>
+
+            <button onclick="showPage('details')">
+                View Details
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INTERNSHIP DETAILS -->
+<section id="details" class="page hidden">
+
+    <h2>Internship Details</h2>
+
+    <div class="details">
+
+        <h3>Web Developer Intern</h3>
+
+        <p><b>Company:</b> ABC Technologies</p>
+
+        <p><b>Duration:</b> 3 Months</p>
+
+        <p><b>Location:</b> Chennai</p>
+
+        <p>
+            <b>Description:</b>
+            The internship provides practical exposure
+            to web development and modern web technologies.
+        </p>
+
+        <p>
+            <b>Required Skills:</b>
+            HTML, CSS, JavaScript
+        </p>
+
+        <button onclick="showPage('application')">
+            Apply Now
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- APPLICATION FORM -->
+<section id="application" class="page hidden">
+
+    <h2>Internship Application</h2>
+
+    <form onsubmit="applyInternship(event)">
+
+        <input type="text"
+               placeholder="Student Name"
+               required>
+
+        <input type="email"
+               placeholder="Email"
+               required>
+
+        <input type="text"
+               placeholder="College Name"
+               required>
+
+        <input type="text"
+               placeholder="Department"
+               required>
+
+        <textarea
+            placeholder="Why are you interested in this internship?"
+            required>
+        </textarea>
+
+        <button type="submit">
+            Submit Application
+        </button>
+
+    </form>
+
+    <p id="applicationMessage"></p>
+
+</section>
+
+
+<!-- APPLICATION STATUS -->
+<section id="status" class="page hidden">
+
+    <h2>Application Status</h2>
+
+    <table>
+
+        <tr>
+            <th>Internship</th>
+            <th>Company</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td>Web Developer Intern</td>
+            <td>ABC Technologies</td>
+            <td class="pending">Pending</td>
+        </tr>
+
+    </table>
+
+</section>
+
+
+<!-- ADMIN LOGIN -->
+<section id="adminLogin" class="page hidden">
+
+    <h2>Administrator Login</h2>
+
+    <form onsubmit="adminLogin(event)">
+
+        <input type="text"
+               id="adminUsername"
+               placeholder="Username"
+               required>
+
+        <input type="password"
+               id="adminPassword"
+               placeholder="Password"
+               required>
+
+        <button type="submit">
+            Admin Login
+        </button>
+
+    </form>
+
+    <p id="adminMessage"></p>
+
+</section>
+
+
+<!-- ADMIN DASHBOARD -->
+<section id="adminDashboard" class="page hidden">
+
+    <h2>Admin Dashboard</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <p>25</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Internships</h3>
+            <p>10</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Applications</h3>
+            <p>40</p>
+        </div>
+
+    </div>
+
+    <button onclick="showPage('manageInternships')">
+        Manage Internships
+    </button>
+
+    <button onclick="showPage('applications')">
+        View Applications
+    </button>
+
+</section>
+
+
+<!-- MANAGE INTERNSHIPS -->
+<section id="manageInternships" class="page hidden">
+
+    <h2>Manage Internships</h2>
+
+    <button onclick="alert('Internship added successfully!')">
+        Add Internship
+    </button>
+
+    <table>
+
+        <tr>
+            <th>Internship</th>
+            <th>Company</th>
+            <th>Duration</th>
+            <th>Action</th>
+        </tr>
+
+        <tr>
+            <td>Web Developer</td>
+            <td>ABC Technologies</td>
+            <td>3 Months</td>
+            <td>
+                <button>Edit</button>
+                <button>Delete</button>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Java Developer</td>
+            <td>Tech Solutions</td>
+            <td>2 Months</td>
+            <td>
+                <button>Edit</button>
+                <button>Delete</button>
+            </td>
+        </tr>
+
+    </table>
+
+</section>
+
+
+<!-- APPLICATION MANAGEMENT -->
+<section id="applications" class="page hidden">
+
+    <h2>Application Management</h2>
+
+    <table>
+
+        <tr>
+            <th>Student</th>
+            <th>Internship</th>
+            <th>Email</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td>Swetha</td>
+            <td>Web Developer</td>
+            <td>student@gmail.com</td>
+
+            <td>
+                <select>
+                    <option>Pending</option>
+                    <option>Accepted</option>
+                    <option>Rejected</option>
+                </select>
+            </td>
+
+        </tr>
+
+        <tr>
+            <td>Rahul</td>
+            <td>Java Developer</td>
+            <td>rahul@gmail.com</td>
+
+            <td>
+                <select>
+                    <option>Pending</option>
+                    <option>Accepted</option>
+                    <option>Rejected</option>
+                </select>
+            </td>
+
+        </tr>
+
+    </table>
+
+</section>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
